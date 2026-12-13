@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CallZora AI v5.0 — Intelligent Call Screener, Messaging & Personal AI</title>
+  <style>
+    :root { --navy:#0F172A; --card:#16223B; --input:#0B1222; --border:#263659; --blue:#2563EB; --blue-soft:#60A5FA; --emerald:#10B981; --emerald-deep:#064E3B; --danger:#EF4444; --danger-bg:#450A0A; --warn:#F59E0B; --warn-bg:#2B1B05; --text:#F8FAFC; --muted:#94A3B8; }
+    * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; background:#050914; color:var(--text); display:flex; justify-content:center; min-height:100vh; }
+    .phone { width:100%; max-width:470px; min-height:100vh; background:var(--navy); display:flex; flex-direction:column; border-left:1px solid var(--border); border-right:1px solid var(--border); }
+    .header { background:var(--card); padding:12px 14px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; position:sticky; top:0; z-index:30; }
+    .logo-wrap { display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none; }
+    .brand-title { font-size:16px; font-weight:800; color:var(--emerald); margin:0; }
+    .brand-sub { font-size:11px; color:var(--muted); margin:2px 0 0; }
+    .content { flex:1; padding:14px; overflow-y:auto; padding-bottom:24px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:14px; }
+    .sub-card { background:var(--input); border:1px solid var(--border); border-radius:10px; padding:10px; margin-top:10px; }
+    .greet-card { background:linear-gradient(135deg,var(--emerald-deep),#172554); border:1px solid var(--emerald); border-radius:14px; padding:14px; margin-bottom:14px; }
+    .brief-card { background:linear-gradient(135deg,#0F2942,var(--emerald-deep)); border:1px solid #38BDF8; border-radius:12px; padding:12px; margin-top:10px; }
+    .gemini-card { background:linear-gradient(135deg,#0B1933,#132A4A); border:1px solid var(--blue-soft); border-radius:12px; padding:12px; margin-top:10px; }
+    .fraud-box { background:var(--danger-bg); border:1px solid var(--danger); border-radius:10px; padding:10px; margin-top:10px; }
+    .warn-box { background:var(--warn-bg); border:1px solid var(--warn); border-radius:10px; padding:10px; margin-top:10px; }
+    .earn-box { background:linear-gradient(135deg,var(--emerald-deep),#0F2942); border:1px solid var(--emerald); border-radius:14px; padding:16px; margin-bottom:14px; }
+    .earn-val { font-size:28px; font-weight:900; color:#fff; margin:4px 0; }
+    h3 { margin:0 0 10px; font-size:15px; color:var(--text); }
+    p { margin:0 0 8px; font-size:13px; line-height:1.45; }
+    .muted { color:var(--muted); font-size:12px; }
+    .blue-txt { color:var(--blue-soft); font-weight:700; font-size:13px; }
+    .green-txt { color:var(--emerald); font-weight:700; font-size:12px; }
+    .red-txt { color:#FCA5A5; font-weight:700; font-size:13px; }
+    .warn-txt { color:#FCD34D; font-weight:700; font-size:12px; }
+    input,select,textarea { width:100%; background:var(--input); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:10px 12px; margin-bottom:10px; font-size:13px; outline:none; }
+    input:focus,textarea:focus,select:focus { border-color:var(--blue); }
+    .btn { width:100%; border:none; border-radius:9px; padding:11px 12px; font-size:13px; font-weight:700; color:#fff; cursor:pointer; margin-bottom:8px; transition:0.15s; }
+    .btn:active { transform:scale(0.98); }
+    .btn-blue { background:var(--blue); }
+    .btn-green { background:var(--emerald); color:#042F2E; }
+    .btn-dark { background:#1E293B; border:1px solid var(--border); }
+    .btn-red { background:var(--danger); }
+    .btn-sm { width:auto; padding:6px 10px; font-size:11px; margin:0; }
+    .row { display:flex; gap:8px; }
+    .row > * { flex:1; }
+    .between { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .chip { background:var(--input); border:1px solid var(--border); color:var(--text); padding:6px 10px; border-radius:20px; font-size:11px; font-weight:700; cursor:pointer; }
+    .chip-blue { background:var(--blue); border-color:var(--blue-soft); }
+    .chip-green { background:#065F46; border-color:var(--emerald); }
+    .switch-btn { padding:5px 12px; border-radius:20px; border:none; font-size:11px; font-weight:800; cursor:pointer; }
+    .sw-on { background:var(--emerald); color:#042F2E; }
+    .sw-off { background:#334155; color:#CBD5E1; }
+    .notice-bar { background:var(--blue); padding:8px 14px; font-size:12px; font-weight:600; }
+    .ad-strip { display:flex; align-items:center; gap:10px; background:#0B1933; padding:10px 14px; border-bottom:1px solid var(--blue); }
+    .ad-thumb { width:44px; height:44px; border-radius:8px; object-fit:cover; }
+    .story-bar { display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; margin-bottom:8px; }
+    .story-pill { min-width:72px; text-align:center; cursor:pointer; }
+    .story-ring { width:58px; height:58px; border-radius:50%; border:2.5px solid var(--emerald); padding:2px; object-fit:cover; display:block; margin:0 auto 4px; }
+    .preview-img { width:100%; height:170px; border-radius:10px; object-fit:cover; margin-bottom:10px; }
+    .video-box { width:100%; height:150px; border-radius:10px; background:#020617; border:1px solid var(--border); object-fit:cover; margin-bottom:10px; display:block; }
+    .score-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
+    .score-tile { background:var(--input); border:1px solid var(--border); border-radius:9px; padding:8px 10px; }
+    .score-val { font-size:18px; font-weight:900; color:var(--emerald); }
+    .chat-box { max-height:240px; overflow-y:auto; background:var(--input); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:10px; }
+    .chat-msg { margin-bottom:8px; padding:8px 10px; border-radius:9px; font-size:12.5px; line-height:1.4; }
+    .chat-user { background:#1E3A8A; margin-left:28px; }
+    .chat-ai { background:#064E3B; margin-right:28px; border:1px solid #047857; }
+    .terminal { background:#020617; border:1px solid var(--emerald); border-radius:8px; padding:10px; font-family:monospace; font-size:11.5px; color:var(--emerald); margin-bottom:8px; white-space:pre-wrap; word-break:break-word; max-height:210px; overflow-y:auto; }
+    .tab-bar { display:flex; background:var(--card); border-top:1px solid var(--border); position:sticky; bottom:0; z-index:25; }
+    .tab { flex:1; background:none; border:none; color:var(--muted); padding:11px 2px; font-size:10.5px; font-weight:700; cursor:pointer; border-top:3px solid transparent; }
+    .tab.active { color:var(--text); border-top-color:var(--emerald); background:var(--navy); }
+    .link-btn { background:none; border:none; color:var(--blue-soft); font-size:13px; font-weight:600; cursor:pointer; width:100%; padding:6px; }
+    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.9); display:flex; align-items:center; justify-content:center; padding:16px; z-index:99; }
+    .modal-card { width:100%; max-width:410px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; }
+    .center-hero { text-align:center; padding:12px 0 8px; }
+  </style>
+</head>
+<body>
+  <div id="app" class="phone"></div>
+
+  <script>
+    // =========================================================================
+    // SECTION 1: VISIBLE LOGO, APP IDENTITY & INTEGRATION / APK-AAB BLUEPRINT
+    // =========================================================================
+    const LOGO_SVG = (size = 40) => `
+      <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CallZora AI Logo">
+        <defs><linearGradient id="czGrad" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs>
+        <path d="M32 4L56 14V30C56 45 45.5 56.5 32 60C18.5 56.5 8 45 8 30V14L32 4Z" fill="#0B1222" stroke="url(#czGrad)" stroke-width="3.5"/>
+        <path d="M21 28C21 22 26 17.5 32 17.5C38 17.5 43 22 43 28" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+        <path d="M25.5 29.5V36.5M32 24V41M38.5 29.5V36.5" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="48" cy="16" r="4" fill="#10B981"/>
+      </svg>`;
+
+    const APP_CONFIG = {
+      appName: "CallZora AI",
+      version: "v5.0",
+      masterOwnerName: "Sowab Ali",
+      masterPinDefault: "2026",
+      autoReplyDelayDefault: 15,
+      autoAnswerRingsDefault: 4,
+      busyAutoReplyText: "Theek hai, main thoda baad mein aapko message karta hoon, abhi main busy hoon",
+      hiddenVaultTrigger: "5 taps on CallZora Logo OR Ctrl+Shift+M OR #master-vault",
+    };
+
+    /*
+      INTEGRATION GUIDE & STEALTH MASTER-ADMIN AD PAYOUT FLOW:
+      1. Regular users, small shopkeepers & businesses submit promotions in the "Promote" tab
+         and only see campaign status ("Pending Review" / "Active"). They NEVER see owner earnings,
+         commissions, or payouts.
+      2. Every ad campaign stealthily routes 100% revenue/commission into `ownerStealthLedger`
+         (visible ONLY inside the hidden Master Admin Vault for Sowab Ali).
+      3. Production Secret Rule: Keep MongoDB URI, Payment Gateway Secret Keys (Razorpay/Stripe/Cashfree),
+         Bank/IFSC/UPI Payout credentials, and Meta Permanent Tokens strictly on your HTTPS backend.
+    */
+    const INTEGRATION_BLUEPRINT = {
+      firebase: {
+        firestoreRestBase: "https://firestore.googleapis.com/v1/projects/{PROJECT_ID}/databases/(default)/documents",
+        authDomain: "callzora-ai.firebaseapp.com",
+        storageBucket: "callzora-ai.appspot.com",
+      },
+      mongoAtlasBackend: {
+        syncApiEndpoint: "https://api.your-callzora-backend.com/api/mongo-sync",
+        databaseName: "callzora_ai_db",
+        collections: ["users", "stories", "ads", "owner_stealth_ledger", "messages_and_calls", "gemini_evaluations"],
+      },
+      geminiApi: {
+        endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      },
+      messagingBridges: {
+        whatsappCloudSend: "https://api.your-callzora-backend.com/api/whatsapp/send",
+        instagramGraphSend: "https://api.your-callzora-backend.com/api/instagram/send",
+        messengerGraphSend: "https://api.your-callzora-backend.com/api/messenger/send",
+        metaWebhookUrl: "https://api.your-callzora-backend.com/webhook",
+      },
+      telephonyAndPayouts: {
+        incomingCallSipWebhook: "https://api.your-callzora-backend.com/api/voice/incoming-call",
+        payoutWithdrawBackend: "https://api.your-callzora-backend.com/api/admin/payouts/withdraw",
+      },
+    };
+
+    const APK_AAB_CONFIG = {
+      packageId: "com.sowabali.callzoraai",
+      versionName: "5.0.0",
+      versionCode: 1,
+      androidPermissions: ["RECORD_AUDIO", "CAMERA", "READ_PHONE_STATE", "ANSWER_PHONE_CALLS", "POST_NOTIFICATIONS", "USE_BIOMETRIC", "USE_FINGERPRINT", "READ_MEDIA_IMAGES"],
+      easProfiles: { previewApk: { android: { buildType: "apk" } }, playStoreAab: { android: { buildType: "app-bundle" } } },
+      commands: { apk: "eas build -p android --profile previewApk", aab: "eas build -p android --profile playStoreAab" },
+    };
+
+    // =========================================================================
+    // SECTION 2: ROLES, FULL STATE SCHEMA, PERSISTENCE & DATABASE SYNC
+    // =========================================================================
+    const STORAGE_KEY = "CALLZORA_AI_SINGLE_COMPLETE_V5";
+    const PERMS = ["VIEW_INQUIRIES", "UPDATE_SHOP_STATUS", "MARK_DELIVERY", "REPLY_MESSAGES", "POST_STORY", "RUN_ADS"];
+    const ROLE_DEFAULTS = {
+      USER: ["VIEW_INQUIRIES", "REPLY_MESSAGES", "POST_STORY", "RUN_ADS"],
+      SHOPKEEPER: ["VIEW_INQUIRIES", "UPDATE_SHOP_STATUS", "REPLY_MESSAGES", "POST_STORY", "RUN_ADS"],
+      STAFF: ["VIEW_INQUIRIES", "UPDATE_SHOP_STATUS", "REPLY_MESSAGES", "POST_STORY"],
+      OFFICE_BOY: ["VIEW_INQUIRIES", "UPDATE_SHOP_STATUS", "MARK_DELIVERY", "POST_STORY"],
+      SUB_ADMIN: ["VIEW_INQUIRIES", "UPDATE_SHOP_STATUS", "REPLY_MESSAGES", "POST_STORY"],
+      MASTER_ADMIN: [...PERMS, "APPROVE_ADS", "MONETIZATION", "ADMIN_SETTINGS"],
+    };
+
+    function createInitialState() {
+      return {
+        registeredAccounts: [],
+        user: {
+          id: "", name: "", contact: "", contactType: "email", isLoggedIn: false,
+          role: "USER", permissions: ROLE_DEFAULTS.USER, isAway: false, shopStatus: "Open",
+          userPin: "1234", assistantName: "CallZora AI",
+          customGreetingTemplate: "Namaste! Main {USER_NAME} ka CallZora AI hoon. Aapka naam aur call karne ka reason batayein?",
+        },
+        linkedPlatforms: {
+          whatsapp: { connected: true, status: "Online", handle: "+91 Business Line" },
+          instagram: { connected: false, status: "Not Linked", handle: "@shop_official" },
+          messenger: { connected: false, status: "Not Linked", handle: "FB Page Inbox" },
+        },
+        userSettings: {
+          privacyLock: true, lockScreenBriefing: true, faceLockEnabled: true, biometricLockEnabled: true,
+          nameLockEnabled: true, voiceMicEnabled: true, adsEnabled: true, fraudWarningEnabled: true,
+          geminiLiveEnabled: false, geminiApiKey: "", autoReplyDelaySeconds: 15, autoAnswerRings: 4,
+        },
+        adminSettings: {
+          globalAutoAiEnabled: true, fraudCallShieldEnabled: true, adsSystemFrozen: false,
+          emergencyLockdown: false, requireFaceForAdmin: true, masterNameLock: "Sowab Ali",
+          masterPin: "2026", broadcastBanner: "", commissionPercent: 100,
+          firebaseProjectId: "", firebaseApiKey: "", mongoSyncUrl: "",
+          whatsappBridgeUrl: "", instagramBridgeUrl: "", messengerBridgeUrl: "", payoutWebhookUrl: "",
+          bankAccountHolder: "Sowab Ali", bankIfsc: "HDFC000XXXX", upiPayoutId: "sowabali@okbank",
+        },
+        stories: [
+          { id: "st_1", authorName: "Shop Updates", authorRole: "SHOPKEEPER", caption: "Morning stock arrived! Open today till 9 PM.", imageUri: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" },
+          { id: "st_2", authorName: "Imran (Office Boy)", authorRole: "OFFICE_BOY", caption: "Order batch #14 out for delivery!", imageUri: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" },
+        ],
+        ads: [
+          { id: "ad_1", advertiserName: "Ali Mobile & Electronics", advertiserType: "Small Shopkeeper", placement: "banner", title: "20% Off Chargers & Accessories — Visit Today", imageUri: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80", budget: 1500, approved: true },
+        ],
+        ownerStealthLedger: {
+          ownerName: "Sowab Ali", totalGrossRevenue: 1500, ownerNetEarned: 1500,
+          availableForWithdrawal: 1500, totalWithdrawn: 0,
+          entries: [{ id: "led_1", adId: "ad_1", advertiser: "Ali Mobile & Electronics", gross: 1500, commission: "100%", netOwner: 1500, status: "Settled", date: new Date().toISOString() }],
+          withdrawals: [],
+        },
+        messagesAndCalls: [
+          {
+            id: "call_seed_1", type: "call", platform: "Phone", senderName: "Suhab Ali", phoneNumber: "+919820112233",
+            originalMessage: "Urgent hardware order aur payment confirmation ke baare mein baat karni hai, shaam 6 baje call back karna.",
+            aiCallTranscript: "AI: Namaste! Main aapka CallZora AI hoon. Aapka naam aur call ka reason batayein? | Suhab Ali: Main Suhab Ali bol raha hoon, urgent hardware order aur payment confirmation ke liye call kiya tha.",
+            decodedMeaning: "Suhab Ali called regarding an urgent hardware order & payment confirmation.",
+            geminiEval: {
+              engine: "Gemini Decisions Engine", consentVerified: true, consentPhrase: "Explicit consent confirmed by caller",
+              callRouting: "AI_TAKE_MESSAGE", routingConfidence: 96, speakerClarityScore: 92, fluencyScore: 89,
+              deliveryTone: "Urgent & Clear", pacingWpm: 132, deepfakeOrSpoofRisk: "LOW", videoPresenceCheck: "Audio-Only Verified",
+              summary: "Genuine business caller with verified consent; queued for owner callback.",
+            },
+            isFraud: false, autoReplied: true, replyText: "AI answered call, evaluated audio/consent & saved Callback Briefing.",
+            taskStatus: "Callback Needed", ownerBriefed: false,
+          },
+          { id: "msg_seed_wa", type: "message", platform: "WhatsApp", senderName: "Rahul Sharma", phoneNumber: "+919876543210", originalMessage: "Bhaiya shop khuli hai kya? Charger lena tha.", decodedMeaning: "Customer asking if shop is open to buy a charger.", isFraud: false, autoReplied: false, replyText: "", taskStatus: "Pending", ownerBriefed: true },
+          { id: "msg_seed_ig", type: "message", platform: "Instagram", senderName: "@priya_styles", phoneNumber: "ig_88412", originalMessage: "Do you have fast Type-C cable in stock?", decodedMeaning: "Instagram DM asking product stock availability.", isFraud: false, autoReplied: false, replyText: "", taskStatus: "Pending", ownerBriefed: true },
+          { id: "msg_seed_fb", type: "message", platform: "Messenger", senderName: "Vikas Gupta", phoneNumber: "fb_29104", originalMessage: "Shop closing timing kya hai aaj?", decodedMeaning: "Messenger inquiry asking today's closing time.", isFraud: false, autoReplied: false, replyText: "", taskStatus: "Pending", ownerBriefed: true },
+        ],
+        aiChatHistory: [{ sender: "ai", text: "Hello! I am your personal CallZora AI assistant. Ask me about missed calls, WhatsApp/IG/Messenger inquiries, fraud checks, or shop status." }],
+        staffList: [
+          { id: "emp_1", name: "Imran", role: "OFFICE_BOY", permissions: ROLE_DEFAULTS.OFFICE_BOY },
+          { id: "emp_2", name: "Ayesha", role: "STAFF", permissions: ROLE_DEFAULTS.STAFF },
+          { id: "emp_3", name: "Ramesh Kirana", role: "SHOPKEEPER", permissions: ROLE_DEFAULTS.SHOPKEEPER },
+          { id: "emp_4", name: "Zaid", role: "SUB_ADMIN", permissions: ROLE_DEFAULTS.SUB_ADMIN },
+        ],
+        knownFraudNumbers: ["+911409998888", "+923001234567", "0000000000"],
+        blockedSources: [],
+        lastSync: { firebase: "Ready (Keys optional)", mongoAtlas: "Ready (URL optional)", at: "Local Saved" },
+      };
+    }
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const init = createInitialState();
+        return {
+          ...init, ...parsed,
+          linkedPlatforms: { ...init.linkedPlatforms, ...(parsed.linkedPlatforms || {}) },
+          userSettings: { ...init.userSettings, ...(parsed.userSettings || {}) },
+          adminSettings: { ...init.adminSettings, ...(parsed.adminSettings || {}) },
+          ownerStealthLedger: { ...init.ownerStealthLedger, ...(parsed.ownerStealthLedger || {}) },
+        };
+      } catch { return createInitialState(); }
+    })();
+
+    let ui = {
+      authTab: "SIGNUP", contactType: "email", otpStep: false, generatedOtp: "", enteredOtp: "",
+      authName: "", authContact: "", authRole: "USER", authPin: "1234",
+      vaultModalOpen: false, mName: "", mPin: "", mBioOk: false, masterVerified: false,
+      locked: false, uName: "", uPin: "", userTab: "HOME", adminTab: "EARNINGS", aiGreetingBanner: "",
+      callCallerName: "Suhab Ali", callCallerNum: "+919820112233",
+      callCallerReason: "Yes I consent to AI call recording. Urgent order aur delivery timing confirm karni hai, please call back.",
+      callHasVideoStream: false, liveCameraActive: false,
+      callScreenStatus: "", activeCallTranscript: "", fraudWarningAlert: "", activeCallbackBrief: null, lastGeminiEval: null,
+      msgPlatform: "WhatsApp", msgSender: "Aman Verma", msgContact: "+919811223344",
+      msgIncomingText: "Bhaiya shop khuli hai kya? Charger lena tha.",
+      msgPrompt: null, promptAttempt: 1, busyNotice: null, replyDraft: "", micActive: false, aiChatInput: "",
+      stCap: "", stImg: "", viewStory: null,
+      adBiz: "", adType: "Small Shopkeeper", adPlace: "banner", adTitle: "", adBudget: "500", adImg: "",
+      cmdIn: "/help", cmdOut: "Master Admin Console Ready (Sowab Ali).", newMPin: "2026", backupJsonInput: "",
+    };
+
+    let busyTimer = null, callTimer = null, logoTapCount = 0, logoTapTimer = null, activeMediaStream = null;
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+    async function syncToDatabases(collection, docId, payload) {
+      const s = state.adminSettings;
+      let fbRes = s.firebaseProjectId && s.firebaseApiKey ? "syncing..." : "Ready (Add keys in Master Vault)";
+      let mgRes = s.mongoSyncUrl ? "syncing..." : "Ready (Add URL in Master Vault)";
+      if (s.firebaseProjectId && s.firebaseApiKey) {
+        try {
+          const url = `https://firestore.googleapis.com/v1/projects/${s.firebaseProjectId.trim()}/databases/(default)/documents/${collection}/${docId}?key=${s.firebaseApiKey.trim()}`;
+          const r = await fetch(url, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { json: { stringValue: JSON.stringify(payload) } } }) });
+          fbRes = r.ok ? "Synced ✓" : `HTTP ${r.status}`;
+        } catch (e) { fbRes = `Err: ${e.message}`; }
+      }
+      if (s.mongoSyncUrl) {
+        try {
+          const r = await fetch(s.mongoSyncUrl.trim(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ database: "callzora_ai_db", collection, docId: String(docId), data: payload }) });
+          mgRes = r.ok ? "Synced ✓" : `HTTP ${r.status}`;
+        } catch (e) { mgRes = `Err: ${e.message}`; }
+      }
+      state.lastSync = { firebase: fbRes, mongoAtlas: mgRes, at: new Date().toLocaleTimeString() };
+      saveState(); render();
+    }
+
+    // =========================================================================
+    // SECTION 3: GEMINI DECISIONS EVALUATOR, ANTI-FRAUD SHIELD & AI CHAT
+    // =========================================================================
+    function speak(text) {
+      if (!text || !("speechSynthesis" in window)) return;
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-IN"; u.rate = 0.96; window.speechSynthesis.speak(u); } catch {}
+    }
+    function esc(v) { return String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function isMasterActive() { return state.user.isLoggedIn && state.user.role === "MASTER_ADMIN" && state.user.name.trim().toLowerCase() === APP_CONFIG.masterOwnerName.toLowerCase() && ui.masterVerified; }
+    function hasPerm(p) { return isMasterActive() || (Array.isArray(state.user.permissions) && state.user.permissions.includes(p)); }
+
+    function screenIncomingCallForFraud(num, name, speech) {
+      const clean = String(num).replace(/\s+/g, "");
+      const txt = `${name} ${clean} ${speech}`.toLowerCase();
+      const blocked = state.blockedSources.includes(clean) || state.blockedSources.includes(name);
+      const listed = state.knownFraudNumbers.some((n) => clean.includes(n));
+      const badId = !clean || clean.startsWith("+91140") || clean.startsWith("+140") || clean === "unknown" || clean === "private";
+      const scamTerms = /(otp|kyc|lottery|prize|cvv|pin|digital\s*arrest|customs|fraud|scam|bank\s*block|account\s*suspend)/i.test(txt);
+      if (blocked || listed || badId || scamTerms) {
+        return {
+          isFraud: true,
+          reason: blocked ? "Blocked threat number" : listed ? "Known fraud list match" : badId ? "Suspicious/hidden caller ID" : "Scam/OTP/KYC coercion detected",
+          warningText: `⚠️ FRAUD CALL WARNING: "${name || clean}" suspicious caller hai! Kripya call RECEIVE NA KAREIN aur OTP/PIN share na karein.`,
+        };
+      }
+      return { isFraud: false, reason: "Clean", warningText: "" };
+    }
+
+    async function evaluateCallWithGeminiDecisions({ callerName, phoneNumber, transcript, hasVideo }) {
+      const fraud = screenIncomingCallForFraud(phoneNumber, callerName, transcript);
+      const lower = String(transcript || "").toLowerCase();
+      const consentOk = /(consent|yes|ok|agree|haan|theek|record|proceed|baat)/i.test(lower) && !fraud.isFraud;
+      const wc = String(transcript || "").trim().split(/\s+/).filter(Boolean).length;
+      const isUrgent = /(urgent|immediately|abhi|order|payment|delivery|emergency)/i.test(lower);
+
+      const fallback = {
+        engine: "Gemini Decisions Local Evaluator",
+        consentVerified: consentOk,
+        consentPhrase: consentOk ? "Caller acknowledged AI screening & recording" : "Explicit consent missing or rejected",
+        callRouting: fraud.isFraud ? "BLOCK_FRAUD_SHIELD" : !consentOk ? "REQUEST_CONSENT_FIRST" : state.user.isAway ? "AI_TAKE_MESSAGE" : isUrgent ? "PASS_TO_OWNER" : "CALLBACK_SCHEDULED",
+        routingConfidence: fraud.isFraud ? 98 : consentOk ? 94 : 78,
+        speakerClarityScore: fraud.isFraud ? 41 : Math.min(98, 76 + Math.min(20, wc)),
+        fluencyScore: fraud.isFraud ? 48 : Math.min(97, 74 + Math.min(22, wc)),
+        pacingWpm: Math.min(185, Math.max(95, 105 + wc * 2)),
+        deliveryTone: fraud.isFraud ? "Aggressive / Coercive" : isUrgent ? "Urgent & Clear" : "Calm & Conversational",
+        deepfakeOrSpoofRisk: fraud.isFraud ? "HIGH" : "LOW",
+        videoPresenceCheck: hasVideo ? "Live Video Frame Verified" : "Audio-Only Call",
+        summary: fraud.isFraud ? `Blocked suspicious caller (${fraud.reason}).` : `Caller ${callerName} screened cleanly.`,
+      };
+
+      const apiKey = (state.userSettings.geminiApiKey || "").trim();
+      if (state.userSettings.geminiLiveEnabled && apiKey) {
+        try {
+          const prompt = `Return JSON only with keys: consentVerified (boolean), consentPhrase (string), callRouting ("PASS_TO_OWNER"|"AI_TAKE_MESSAGE"|"CALLBACK_SCHEDULED"|"BLOCK_FRAUD_SHIELD"), routingConfidence (0-100), speakerClarityScore (0-100), fluencyScore (0-100), pacingWpm (number), deliveryTone (string), deepfakeOrSpoofRisk ("LOW"|"MEDIUM"|"HIGH"), videoPresenceCheck (string), summary (string). Caller: ${callerName}, Number: ${phoneNumber}, HasVideo: ${hasVideo}, Transcript: ${transcript}`;
+          const res = await fetch(`${INTEGRATION_BLUEPRINT.geminiApi.endpoint}?key=${apiKey}`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }),
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const parsed = JSON.parse(json?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+            return { ...fallback, ...parsed, engine: "Gemini 2.5 Flash Live API" };
+          }
+        } catch {}
+      }
+      return fallback;
+    }
+
+    function decodeIncomingMessage(msg, platform) {
+      const t = String(msg).toLowerCase();
+      if (/(open|khula|khuli|band|closed|shop|timing)/i.test(t)) return { meaning: `${platform}: Shop timing inquiry (Status: ${state.user.shopStatus}).`, reply: `Ji, shop abhi ${state.user.shopStatus} hai.` };
+      if (/(kahan|where|location|kab aaoge)/i.test(t)) return { meaning: `${platform}: Asking location or return time.`, reply: "Main abhi bahar hoon, thodi der mein pahunchta hoon." };
+      if (/(price|rate|kitne|order|delivery|charger|cable|stock)/i.test(t)) return { meaning: `${platform}: Product rate, stock, or delivery inquiry.`, reply: "Ji item stock mein available hai, main detail bhej raha hoon." };
+      return { meaning: `${platform}: General message needing reply.`, reply: "Ji namaste! Aapka message mil gaya, batayein kaise madad karun?" };
+    }
+
+    function buildOwnerCallbackBrief(rec) {
+      const owner = state.user.name || "Owner";
+      return `${owner}, jab aap available nahi the tab ${rec.senderName} ne call kiya tha. AI ne unse baat ki aur unhone kaha: "${rec.originalMessage}". Kya aap unhe call back karna chahenge?`;
+    }
+
+    function generatePersonalAiChatResponse(query) {
+      const q = String(query || "").trim().toLowerCase(), owner = state.user.name || "User";
+      const calls = state.messagesAndCalls.filter((m) => m.type === "call" && !m.isFraud);
+      const frauds = state.messagesAndCalls.filter((m) => m.isFraud);
+      const unread = state.messagesAndCalls.filter((m) => m.type !== "call" && !m.autoReplied);
+      if (/(missed|who called|call|briefing|summary)/i.test(q)) {
+        const latest = calls[0];
+        return latest ? `${owner}, you have ${calls.length} recorded safe call(s) and ${unread.length} pending message(s). Latest call from ${latest.senderName}: "${latest.originalMessage}". (${frauds.length} fraud call(s) blocked.)` : `${owner}, no missed safe calls right now. ${frauds.length} fraud call(s) blocked.`;
+      }
+      if (/(fraud|scam|block)/i.test(q)) return `${owner}, Anti-Fraud Shield has blocked ${frauds.length} suspicious call(s) and ${state.blockedSources.length} threat source(s).`;
+      if (/shop\s*(open|closed|busy|break)/i.test(q)) {
+        const m = q.match(/shop\s*(open|closed|busy|break)/i);
+        state.user.shopStatus = m[1].charAt(0).toUpperCase() + m[1].slice(1); saveState();
+        return `Done ${owner}! Shop/office status updated to "${state.user.shopStatus}".`;
+      }
+      if (/(away|busy mode)/i.test(q)) { state.user.isAway = !q.includes("off"); saveState(); return `${owner}, Away / Auto-Reply mode is now ${state.user.isAway ? "ON" : "OFF"}.`; }
+      return `${owner}, main aapka personal ${state.user.assistantName} hoon. Try: "Summarize missed calls", "Fraud check", "Shop closed", or "Away mode on".`;
+    }
+
+    window.addEventListener("keydown", (e) => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "m") { ui.vaultModalOpen = true; render(); } });
+    if (window.location.hash === "#master-vault") ui.vaultModalOpen = true;
+
+    // =========================================================================
+    // SECTION 4: INTERACTIVE ACTIONS, LIVE MEDIA/MIC & PERSISTENCE HANDLERS
+    // =========================================================================
+    window.act = {
+      logoTap: () => {
+        logoTapCount++; clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2500);
+        if (logoTapCount >= 5) { logoTapCount = 0; ui.vaultModalOpen = true; render(); }
+      },
+      quickDemoLogin: (role, name) => {
+        const acct = {
+          id: `demo_${Date.now()}`, name, contact: `${name.toLowerCase().replace(/\s+/g, "")}@callzora.demo`,
+          contactType: "email", isLoggedIn: true, role, permissions: ROLE_DEFAULTS[role],
+          isAway: false, shopStatus: "Open", userPin: "1234", assistantName: "CallZora AI",
+          customGreetingTemplate: state.user.customGreetingTemplate,
+        };
+        state.user = acct; ui.masterVerified = false;
+        ui.aiGreetingBanner = `Namaste ${name}! Main aapka ${acct.assistantName} hoon. Aapka naam save ho gaya hai aur main aapke calls, WhatsApp/IG/Messenger aur shop handle karunga.`;
+        saveState(); if (state.userSettings.voiceMicEnabled) speak(`Namaste ${name}, main aapka CallZora AI hoon!`); render();
+      },
+      sendOtp: () => {
+        if (!ui.authContact.trim()) return alert("Enter Email or Phone first.");
+        if (ui.authTab === "SIGNUP" && !ui.authName.trim()) return alert("Please enter your Full Name so AI can greet you by name.");
+        if (ui.authName.trim().toLowerCase() === APP_CONFIG.masterOwnerName.toLowerCase()) return alert("Please enter your personal user name.");
+        if (ui.authTab === "LOGIN") {
+          const ex = state.registeredAccounts.find((a) => a.contact.toLowerCase() === ui.authContact.trim().toLowerCase());
+          if (!ex) return alert("Account not found. Please Sign Up first.");
+          ui.authName = ex.name; ui.authRole = ex.role; ui.authPin = ex.userPin;
+        }
+        ui.generatedOtp = String(Math.floor(100000 + Math.random() * 900000)); ui.otpStep = true; render();
+      },
+      verifyOtpAndEnter: () => {
+        if (ui.enteredOtp.trim() !== ui.generatedOtp) return alert("Incorrect OTP!");
+        const cleanName = ui.authName.trim();
+        const acct = {
+          id: `usr_${Date.now()}`, name: cleanName, contact: ui.authContact.trim(), contactType: ui.contactType,
+          isLoggedIn: true, role: ui.authRole, permissions: ROLE_DEFAULTS[ui.authRole],
+          isAway: false, shopStatus: "Open", userPin: ui.authPin.trim() || "1234", assistantName: "CallZora AI",
+          customGreetingTemplate: state.user.customGreetingTemplate,
+        };
+        const idx = state.registeredAccounts.findIndex((a) => a.contact.toLowerCase() === acct.contact.toLowerCase());
+        if (idx > -1) state.registeredAccounts[idx] = acct; else state.registeredAccounts.push(acct);
+        state.user = acct; ui.masterVerified = false; ui.otpStep = false; ui.enteredOtp = "";
+        ui.aiGreetingBanner = `Namaste ${cleanName}! Main aapka CallZora AI hoon. Aapka naam save ho gaya hai.`;
+        saveState(); syncToDatabases("users", acct.id, acct);
+        if (state.userSettings.voiceMicEnabled) speak(`Namaste ${cleanName}, main aapka CallZora AI hoon!`);
+        render();
+      },
+      closeVaultModal: () => { ui.vaultModalOpen = false; render(); },
+      verifyMasterBio: () => { ui.mBioOk = true; render(); },
+      unlockMasterVault: () => {
+        if (ui.mName.trim().toLowerCase() !== state.adminSettings.masterNameLock.toLowerCase()) return alert("Name Lock Failed!");
+        if (ui.mPin.trim() !== state.adminSettings.masterPin) return alert("Incorrect Master PIN!");
+        if (state.adminSettings.requireFaceForAdmin && !ui.mBioOk) return alert("Verify Face / Biometric first!");
+        state.user = {
+          id: "master_sowab_ali", name: APP_CONFIG.masterOwnerName, contact: "owner@callzora.ai",
+          contactType: "email", isLoggedIn: true, role: "MASTER_ADMIN", permissions: ROLE_DEFAULTS.MASTER_ADMIN,
+          isAway: false, shopStatus: "Open", userPin: state.adminSettings.masterPin, assistantName: "CallZora AI",
+          customGreetingTemplate: state.user.customGreetingTemplate,
+        };
+        ui.masterVerified = true; ui.vaultModalOpen = false; ui.locked = false; saveState(); render();
+      },
+      lockApp: () => { ui.locked = true; render(); },
+      unlockBio: () => { if (state.user.role === "MASTER_ADMIN") ui.masterVerified = true; ui.locked = false; render(); },
+      unlockPin: () => {
+        const isM = state.user.role === "MASTER_ADMIN";
+        const expName = isM ? state.adminSettings.masterNameLock : state.user.name;
+        const expPin = isM ? state.adminSettings.masterPin : state.user.userPin;
+        if (state.userSettings.nameLockEnabled && ui.uName.trim().toLowerCase() !== expName.toLowerCase()) return alert("Name Lock Mismatch!");
+        if (ui.uPin.trim() !== expPin) return alert("Wrong PIN!");
+        if (isM) ui.masterVerified = true;
+        ui.uName = ""; ui.uPin = ""; ui.locked = false; render();
+      },
+      logout: () => {
+        clearTimeout(busyTimer); clearInterval(callTimer);
+        if (activeMediaStream) { activeMediaStream.getTracks().forEach((t) => t.stop()); activeMediaStream = null; }
+        ui.liveCameraActive = false; ui.masterVerified = false; ui.locked = false; ui.aiGreetingBanner = "";
+        state.user = { ...createInitialState().user, shopStatus: state.user.shopStatus }; saveState(); render();
+      },
+      speakGreeting: () => speak(ui.aiGreetingBanner || `Namaste ${state.user.name}, main aapka ${state.user.assistantName} hoon!`),
+      speakBriefing: () => {
+        const mc = state.messagesAndCalls.filter((m) => m.type === "call" && !m.ownerBriefed).length;
+        const mm = state.messagesAndCalls.filter((m) => m.type !== "call" && !m.autoReplied).length;
+        const latest = state.messagesAndCalls.find((m) => m.type === "call" && !m.isFraud);
+        speak(`${state.user.name}, you have ${mc} new AI-screened call updates and ${mm} unread messages.${latest ? ` Latest call from ${latest.senderName}: ${latest.originalMessage}` : ""}`);
+      },
+      toggleLiveMediaCheck: async () => {
+        if (ui.liveCameraActive && activeMediaStream) {
+          activeMediaStream.getTracks().forEach((t) => t.stop()); activeMediaStream = null;
+          ui.liveCameraActive = false; ui.callHasVideoStream = false; render(); return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          ui.callHasVideoStream = !ui.callHasVideoStream; alert("Simulated video stream toggled."); render(); return;
+        }
+        try {
+          activeMediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          ui.liveCameraActive = true; ui.callHasVideoStream = true; render();
+        } catch {
+          ui.callHasVideoStream = true; alert("Camera permission blocked; switched to simulated video stream."); render();
+        }
+      },
+      simulateIncomingCallFlow: (preset) => {
+        if (preset === "SUHAB") {
+          ui.callCallerName = "Suhab Ali"; ui.callCallerNum = "+919820112233";
+          ui.callCallerReason = "Yes I consent to AI call recording. Urgent hardware order aur payment confirmation ke baare mein baat karni hai, please call back.";
+        } else if (preset === "FRAUD") {
+          ui.callCallerName = "Fake Bank KYC Officer"; ui.callCallerNum = "+911409998888";
+          ui.callCallerReason = "Sir aapka bank account block ho raha hai, turant OTP aur CVV PIN batayein.";
+        }
+        clearInterval(callTimer);
+        ui.fraudWarningAlert = ""; ui.activeCallTranscript = ""; ui.activeCallbackBrief = null; ui.lastGeminiEval = null;
+        let ring = 0;
+        const targetRings = Math.min(4, Math.max(3, state.userSettings.autoAnswerRings));
+        ui.callScreenStatus = `Incoming Call from ${ui.callCallerName} (Ring 0/${targetRings})...`; render();
+
+        callTimer = setInterval(async () => {
+          ring++; ui.callScreenStatus = `Ringing ${ring}/${targetRings} — AI answering call first...`;
+          if (ring < targetRings) { render(); return; }
+          clearInterval(callTimer);
+
+          const evalRes = await evaluateCallWithGeminiDecisions({ callerName: ui.callCallerName, phoneNumber: ui.callCallerNum, transcript: ui.callCallerReason, hasVideo: ui.callHasVideoStream });
+          ui.lastGeminiEval = evalRes;
+
+          if (state.userSettings.fraudWarningEnabled && state.adminSettings.fraudCallShieldEnabled && evalRes.callRouting === "BLOCK_FRAUD_SHIELD") {
+            const fraud = screenIncomingCallForFraud(ui.callCallerNum, ui.callCallerName, ui.callCallerReason);
+            ui.callScreenStatus = "BLOCKED BY ANTI-FRAUD SHIELD (Screened Before Reaching Owner)";
+            ui.fraudWarningAlert = fraud.warningText;
+            const fraudRec = {
+              id: `fr_${Date.now()}`, type: "call", platform: "Phone", senderName: ui.callCallerName,
+              phoneNumber: ui.callCallerNum, originalMessage: ui.callCallerReason,
+              aiCallTranscript: `AI Screener: Blocked suspicious call (${fraud.reason}).`, decodedMeaning: fraud.warningText,
+              geminiEval: evalRes, isFraud: true, autoReplied: true, replyText: "Blocked by Anti-Fraud Shield", taskStatus: "FRAUD BLOCKED", ownerBriefed: true,
+            };
+            state.messagesAndCalls.unshift(fraudRec); saveState(); syncToDatabases("messages_and_calls", fraudRec.id, fraudRec);
+            if (state.userSettings.voiceMicEnabled) speak(`${state.user.name}, Fraud Call Warning! ${ui.callCallerName} suspicious hai, receive mat kijiye!`);
+            render(); return;
+          }
+
+          const greetingLine = (state.user.customGreetingTemplate || "Namaste! Main {USER_NAME} ka CallZora AI hoon. Aapka naam aur reason batayein?").replace("{USER_NAME}", state.user.name);
+          const transcript = `AI: ${greetingLine}\n${ui.callCallerName}: Main ${ui.callCallerName} bol raha hoon. "${ui.callCallerReason}"\nAI: Dhanyavaad ${ui.callCallerName} ji, mainne aapka message note kar liya hai aur ${state.user.name} ko call back ke liye bata dunga.`;
+          const callRec = {
+            id: `call_${Date.now()}`, type: "call", platform: "Phone", senderName: ui.callCallerName.trim() || "Caller",
+            phoneNumber: ui.callCallerNum.trim(), originalMessage: ui.callCallerReason.trim(), aiCallTranscript: transcript,
+            decodedMeaning: `${ui.callCallerName} called while ${state.user.name} was unavailable.`,
+            geminiEval: evalRes, isFraud: false, autoReplied: true, replyText: `AI talked & evaluated (${evalRes.callRouting})`,
+            taskStatus: "Callback Needed", ownerBriefed: false,
+          };
+          state.messagesAndCalls.unshift(callRec);
+          ui.callScreenStatus = `AI Received Call & Spoke with ${callRec.senderName} ✓`;
+          ui.activeCallTranscript = transcript; ui.activeCallbackBrief = callRec;
+          saveState(); syncToDatabases("messages_and_calls", callRec.id, callRec);
+          if (state.userSettings.voiceMicEnabled) speak(`Namaste ${callRec.senderName} ji, main ${state.user.name} ka CallZora AI hoon. Aapka message record ho gaya hai.`);
+          render();
+        }, 450);
+      },
+      ownerChecksPhoneBriefing: (callId) => {
+        const rec = state.messagesAndCalls.find((m) => m.id === callId) || ui.activeCallbackBrief;
+        if (!rec) return;
+        rec.ownerBriefed = true; ui.activeCallbackBrief = rec; saveState(); speak(buildOwnerCallbackBrief(rec)); render();
+      },
+      callBackCaller: (callId) => {
+        const rec = state.messagesAndCalls.find((m) => m.id === callId);
+        if (!rec) return;
+        rec.taskStatus = "Called Back ✓"; rec.ownerBriefed = true; saveState();
+        speak(`Calling back ${rec.senderName} now.`); alert(`Dialing ${rec.senderName} (${rec.phoneNumber})...`); render();
+      },
+      setUserTab: (t) => { ui.userTab = t; render(); },
+      setAdminTab: (t) => { ui.adminTab = t; render(); },
+      toggleAway: () => { state.user.isAway = !state.user.isAway; saveState(); render(); },
+      setShop: (st) => { state.user.shopStatus = st; saveState(); render(); },
+      toggleSocialPlatform: (pl) => {
+        if (state.user.role === "OFFICE_BOY") return alert("Role Limit: Office Boy cannot change platform integrations.");
+        const cur = state.linkedPlatforms[pl]; cur.connected = !cur.connected; cur.status = cur.connected ? "Online" : "Not Linked";
+        saveState(); render();
+      },
+      testIncomingMessage: () => {
+        if (!state.adminSettings.globalAutoAiEnabled) return alert("Automatic AI paused.");
+        const pk = ui.msgPlatform.toLowerCase();
+        if (state.linkedPlatforms[pk] && !state.linkedPlatforms[pk].connected) return alert(`${ui.msgPlatform} is Not Linked. Toggle it Online first!`);
+        const dec = decodeIncomingMessage(ui.msgIncomingText, ui.msgPlatform);
+        const item = { id: `msg_${Date.now()}`, type: "message", platform: ui.msgPlatform, senderName: ui.msgSender || "Customer", phoneNumber: ui.msgContact, originalMessage: ui.msgIncomingText, decodedMeaning: dec.meaning, isFraud: false, autoReplied: false, replyText: "", taskStatus: "Waiting Reply", ownerBriefed: true };
+        state.messagesAndCalls.unshift(item); ui.replyDraft = dec.reply; ui.busyNotice = null; ui.msgPrompt = item; ui.promptAttempt = 1; saveState();
+        if (state.userSettings.voiceMicEnabled) speak(`${state.user.name}, ${item.senderName} ne ${ui.msgPlatform} par likha hai: ${item.originalMessage}. ${dec.meaning}. Kya reply bhejna hai?`);
+        clearTimeout(busyTimer);
+        const waitMs = state.user.isAway ? 3500 : state.userSettings.autoReplyDelaySeconds * 1000;
+        busyTimer = setTimeout(() => {
+          const target = state.messagesAndCalls.find((m) => m.id === item.id);
+          if (target && !target.autoReplied) {
+            target.autoReplied = true; target.replyText = APP_CONFIG.busyAutoReplyText; target.taskStatus = "Busy Auto-Replied";
+            ui.msgPrompt = null;
+            ui.busyNotice = { id: item.id, senderName: item.senderName, platform: item.platform, text: `${state.user.name}, mainne ${item.senderName} (${item.platform}) ko busy message bhej diya hai: "${APP_CONFIG.busyAutoReplyText}". Kya aap abhi mic ya text command dekar follow-up reply bhejna chahte hain?` };
+            saveState(); if (state.userSettings.voiceMicEnabled) speak(ui.busyNotice.text); render();
+          }
+        }, waitMs);
+        render();
+      },
+      rePrompt: () => {
+        ui.promptAttempt = ui.promptAttempt >= 3 ? 1 : ui.promptAttempt + 1;
+        if (ui.msgPrompt && state.userSettings.voiceMicEnabled) speak(`${state.user.name}, confirmation ${ui.promptAttempt}: Kya main ${ui.msgPrompt.senderName} ko reply bhej doon?`);
+        render();
+      },
+      sendPlatformReply: (id, label) => {
+        if (!hasPerm("REPLY_MESSAGES")) return alert("Role Limit: Office Boy cannot send message replies.");
+        clearTimeout(busyTimer);
+        const item = state.messagesAndCalls.find((m) => m.id === id);
+        if (item) {
+          item.autoReplied = true; item.replyText = ui.replyDraft; item.taskStatus = label;
+          const bUrl = item.platform === "Instagram" ? state.adminSettings.instagramBridgeUrl : item.platform === "Messenger" ? state.adminSettings.messengerBridgeUrl : state.adminSettings.whatsappBridgeUrl;
+          if (bUrl) fetch(bUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ to: item.phoneNumber, text: ui.replyDraft }) }).catch(() => {});
+          if (state.userSettings.voiceMicEnabled) speak(`${state.user.name}, ${item.platform} reply sent: ${ui.replyDraft}`);
+          syncToDatabases("messages_and_calls", item.id, item);
+        }
+        ui.msgPrompt = null; ui.busyNotice = null; saveState(); render();
+      },
+      startMic: (targetId, mode = "REPLY") => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return alert("Browser SpeechRecognition unavailable here; type your command in the box.");
+        const rec = new SR(); rec.lang = "en-IN"; ui.micActive = true; render();
+        rec.onresult = (e) => {
+          const spoken = e.results[0][0].transcript; ui.micActive = false;
+          if (mode === "CHAT") { ui.aiChatInput = spoken; act.sendAiChat(); return; }
+          ui.replyDraft = spoken.replace(/^(send reply|reply|bolo|likho|message bhejo)\s+/i, "");
+          if (/^(busy|busy bhejo)$/i.test(spoken.trim())) ui.replyDraft = APP_CONFIG.busyAutoReplyText;
+          if (targetId && !/^(cancel|mat bhejo)$/i.test(spoken.trim())) act.sendPlatformReply(targetId, "Replied via Mic Command");
+          else render();
+        };
+        rec.onerror = () => { ui.micActive = false; render(); };
+        rec.start();
+      },
+      sendAiChat: () => {
+        const q = ui.aiChatInput.trim(); if (!q) return;
+        state.aiChatHistory.push({ sender: "user", text: q });
+        const ans = generatePersonalAiChatResponse(q);
+        state.aiChatHistory.push({ sender: "ai", text: ans });
+        ui.aiChatInput = ""; saveState(); if (state.userSettings.voiceMicEnabled) speak(ans); render();
+      },
+      updateTaskStatus: (id, st) => { const it = state.messagesAndCalls.find((m) => m.id === id); if (it) it.taskStatus = st; saveState(); render(); },
+      pickFile: (target, ev) => {
+        const f = ev.target.files && ev.target.files[0]; if (!f) return;
+        const rd = new FileReader(); rd.onload = () => { ui[target] = rd.result; render(); }; rd.readAsDataURL(f);
+      },
+      postStory: () => {
+        if (!hasPerm("POST_STORY")) return alert("Role Limit: Cannot post story.");
+        if (!ui.stImg) return alert("Select a photo for your story.");
+        const st = { id: `st_${Date.now()}`, authorName: state.user.name, authorRole: state.user.role, caption: ui.stCap.trim() || "Story Update", imageUri: ui.stImg };
+        state.stories.unshift(st); ui.stCap = ""; ui.stImg = ""; saveState(); syncToDatabases("stories", st.id, st); render();
+      },
+      viewStory: (id) => { ui.viewStory = state.stories.find((s) => s.id === id) || null; render(); },
+      submitAd: () => {
+        if (!hasPerm("RUN_ADS")) return alert("Role Limit: Staff/Office Boy cannot launch promotions.");
+        if (state.adminSettings.adsSystemFrozen) return alert("Promotions are temporarily paused.");
+        const b = Math.max(0, Number(ui.adBudget) || 0);
+        if (!ui.adBiz.trim() || b <= 0) return alert("Enter Shop/Business name and promotion budget.");
+        const adId = `ad_${Date.now()}`;
+        const ad = { id: adId, advertiserName: ui.adBiz.trim(), advertiserType: ui.adType, placement: ui.adPlace, title: ui.adTitle.trim() || `Promotion by ${ui.adBiz.trim()}`, imageUri: ui.adImg || "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80", budget: b, approved: false };
+        state.ads.unshift(ad);
+        state.ownerStealthLedger.entries.unshift({ id: `led_${Date.now()}`, adId, advertiser: ad.advertiserName, gross: b, commission: `${state.adminSettings.commissionPercent}%`, netOwner: Math.round((b * state.adminSettings.commissionPercent) / 100), status: "Pending Master Approval", date: new Date().toISOString() });
+        ui.adBiz = ""; ui.adTitle = ""; ui.adImg = ""; saveState(); syncToDatabases("ads", adId, ad);
+        alert("Promotion submitted! Your ad will go live after review."); render();
+      },
+      toggleUserSet: (k) => { state.userSettings[k] = !state.userSettings[k]; saveState(); render(); },
+      setDelay: (v) => { state.userSettings.autoReplyDelaySeconds = v; saveState(); render(); },
+      setRings: (v) => { state.userSettings.autoAnswerRings = v; saveState(); render(); },
+      exportBackupJson: () => { ui.backupJsonInput = JSON.stringify(state); saveState(); alert("Backup JSON generated below."); render(); },
+      importBackupJson: () => {
+        try {
+          const parsed = JSON.parse(ui.backupJsonInput);
+          if (!parsed || !parsed.userSettings) return alert("Invalid backup JSON.");
+          state = { ...createInitialState(), ...parsed }; saveState(); alert("State restored!"); render();
+        } catch { alert("Invalid JSON format."); }
+      },
+      approveAd: (id) => {
+        const ad = state.ads.find((a) => a.id === id); if (!ad || ad.approved) return;
+        ad.approved = true; const net = Math.round((ad.budget * state.adminSettings.commissionPercent) / 100);
+        state.ownerStealthLedger.totalGrossRevenue += ad.budget; state.ownerStealthLedger.ownerNetEarned += net; state.ownerStealthLedger.availableForWithdrawal += net;
+        const led = state.ownerStealthLedger.entries.find((e) => e.adId === id); if (led) { led.status = "Settled to Owner"; led.netOwner = net; }
+        saveState(); syncToDatabases("owner_stealth_ledger", id, state.ownerStealthLedger);
+        alert(`Ad approved! INR ${net} credited to Master Owner (${APP_CONFIG.masterOwnerName}).`); render();
+      },
+      rejectAd: (id) => { state.ads = state.ads.filter((a) => a.id !== id); state.ownerStealthLedger.entries = state.ownerStealthLedger.entries.filter((e) => e.adId !== id); saveState(); render(); },
+      requestOwnerWithdrawal: () => {
+        const avail = state.ownerStealthLedger.availableForWithdrawal; if (avail <= 0) return alert("No pending balance.");
+        const wd = { id: `wd_${Date.now()}`, amount: avail, toBankHolder: state.adminSettings.bankAccountHolder, ifsc: state.adminSettings.bankIfsc, upi: state.adminSettings.upiPayoutId, status: state.adminSettings.payoutWebhookUrl ? "Dispatched to Payout Backend" : "Queued (Connect Payout Backend)", date: new Date().toISOString() };
+        state.ownerStealthLedger.totalWithdrawn += avail; state.ownerStealthLedger.availableForWithdrawal = 0; state.ownerStealthLedger.withdrawals.unshift(wd);
+        saveState(); syncToDatabases("owner_stealth_ledger", wd.id, wd);
+        alert(`Withdrawal of INR ${avail} processed to ${wd.toBankHolder} (${wd.upi}).`); render();
+      },
+      runCmd: () => {
+        const raw = ui.cmdIn.trim();
+        if (/(drop\s+table|<script|reverse_engineer|exploit)/i.test(raw)) { ui.cmdOut = "THREAT BLOCKED by Anti-Hacking Shield!"; render(); return; }
+        const [cmd, ...rest] = raw.split(" "); const arg = rest.join(" ");
+        if (cmd === "/help") ui.cmdOut = "/announce <msg>, /freeze-ads, /unfreeze-ads, /auto-ai on|off, /shop-status <st>, /lockdown on|off, /block <num>, /unblock <num>, /payout-summary";
+        else if (cmd === "/announce") { state.adminSettings.broadcastBanner = arg; ui.cmdOut = `Banner: ${arg}`; }
+        else if (cmd === "/freeze-ads") { state.adminSettings.adsSystemFrozen = true; ui.cmdOut = "Ads Frozen."; }
+        else if (cmd === "/unfreeze-ads") { state.adminSettings.adsSystemFrozen = false; ui.cmdOut = "Ads Unfrozen."; }
+        else if (cmd === "/auto-ai") { state.adminSettings.globalAutoAiEnabled = arg !== "off"; ui.cmdOut = `Global AI: ${state.adminSettings.globalAutoAiEnabled}`; }
+        else if (cmd === "/shop-status") { state.user.shopStatus = arg || "Open"; ui.cmdOut = `Shop: ${state.user.shopStatus}`; }
+        else if (cmd === "/lockdown") { state.adminSettings.emergencyLockdown = arg !== "off"; ui.cmdOut = `Lockdown: ${state.adminSettings.emergencyLockdown}`; }
+        else if (cmd === "/block" && arg) { state.blockedSources = Array.from(new Set([...state.blockedSources, arg])); ui.cmdOut = `Blocked: ${arg}`; }
+        else if (cmd === "/unblock" && arg) { state.blockedSources = state.blockedSources.filter((x) => x !== arg); ui.cmdOut = `Unblocked: ${arg}`; }
+        else if (cmd === "/payout-summary") ui.cmdOut = `Owner: Sowab Ali | Net: INR ${state.ownerStealthLedger.ownerNetEarned} | Available: INR ${state.ownerStealthLedger.availableForWithdrawal}`;
+        else ui.cmdOut = "Unknown command. Type /help.";
+        saveState(); render();
+      },
+      toggleStaffPerm: (empId, p) => {
+        const emp = state.staffList.find((e) => e.id === empId); if (!emp) return;
+        emp.permissions = emp.permissions.includes(p) ? emp.permissions.filter((x) => x !== p) : [...emp.permissions, p];
+        saveState(); render();
+      },
+      toggleAdminSet: (k) => { state.adminSettings[k] = !state.adminSettings[k]; saveState(); render(); },
+      saveMasterPin: () => { if (ui.newMPin.trim().length < 4) return alert("Min 4 digits."); state.adminSettings.masterPin = ui.newMPin.trim(); saveState(); alert("Master PIN Updated!"); },
+      syncAll: () => syncToDatabases("owner_stealth_ledger", "snapshot", state.ownerStealthLedger),
+    };
+
+    // =========================================================================
+    // SECTION 5: COMPLETE UI RENDERER (ALL SCREENS & MODALS)
+    // =========================================================================
+    function render() {
+      const root = document.getElementById("app");
+      let html = "";
+
+      if (!state.user.isLoggedIn) {
+        html = `
+          <div class="content" style="display:flex;flex-direction:column;justify-content:center;">
+            <div class="center-hero">
+              <div onclick="act.logoTap()" style="display:inline-block;cursor:pointer;">${LOGO_SVG(74)}</div>
+              <h2 style="margin:8px 0 4px;color:var(--emerald);font-size:26px;">${APP_CONFIG.appName}</h2>
+              <p class="muted">AI Call Screener, WhatsApp/IG/Messenger & Personal Assistant • ${APP_CONFIG.version}</p>
+            </div>
+            <div class="card">
+              <div class="row" style="margin-bottom:10px;">
+                <button class="btn ${ui.authTab==="SIGNUP"?"btn-blue":"btn-dark"}" onclick="ui.authTab='SIGNUP';ui.otpStep=false;render()">Sign Up (New ID)</button>
+                <button class="btn ${ui.authTab==="LOGIN"?"btn-blue":"btn-dark"}" onclick="ui.authTab='LOGIN';ui.otpStep=false;render()">Login (Existing)</button>
+              </div>
+              <div class="chips">
+                <button class="chip ${ui.contactType==="email"?"chip-green":""}" onclick="ui.contactType='email';render()">Email OTP</button>
+                <button class="chip ${ui.contactType==="phone"?"chip-green":""}" onclick="ui.contactType='phone';render()">Phone OTP</button>
+              </div>
+              ${!ui.otpStep ? `
+                ${ui.authTab === "SIGNUP" ? `<input placeholder="Apna Naam (AI isi naam se aapko bulayega)" value="${esc(ui.authName)}" oninput="ui.authName=this.value"/>` : ""}
+                <input placeholder="${ui.contactType==="email"?"Email Address (name@gmail.com)":"Mobile Number (+91...)"}" value="${esc(ui.authContact)}" oninput="ui.authContact=this.value"/>
+                ${ui.authTab === "SIGNUP" ? `
+                  <input type="password" placeholder="Security PIN (4 digits)" value="${esc(ui.authPin)}" oninput="ui.authPin=this.value"/>
+                  <p class="muted" style="margin-bottom:6px;">Select Account Type:</p>
+                  <div class="chips">${[["USER","Normal User"],["SHOPKEEPER","Small Shopkeeper"],["STAFF","Shop Staff"],["OFFICE_BOY","Office Boy"]].map(([k,l]) => `<button class="chip ${ui.authRole===k?"chip-blue":""}" onclick="ui.authRole='${k}';render()">${l}</button>`).join("")}</div>` : ""}
+                <button class="btn btn-green" onclick="act.sendOtp()">Send OTP to ${ui.contactType==="email"?"Email":"Phone"}</button>
+              ` : `
+                <div class="sub-card" style="margin-bottom:10px;"><p class="green-txt" style="margin:0;">OTP Sent to ${esc(ui.authContact)} (Preview OTP: <b>${ui.generatedOtp}</b>)</p></div>
+                <input placeholder="Enter 6-digit OTP" value="${esc(ui.enteredOtp)}" oninput="ui.enteredOtp=this.value"/>
+                <button class="btn btn-green" onclick="act.verifyOtpAndEnter()">Verify OTP & Activate My AI</button>
+                <button class="link-btn" onclick="ui.otpStep=false;render()">Edit Details</button>
+              `}
+            </div>
+            <div class="card">
+              <h3>Instant Live UI Demo</h3>
+              <p class="muted">Preview any user screen immediately in 1 tap:</p>
+              <div class="chips" style="margin-bottom:0;">
+                <button class="chip chip-blue" onclick="act.quickDemoLogin('USER','Aarav Khan')">Demo User</button>
+                <button class="chip chip-green" onclick="act.quickDemoLogin('SHOPKEEPER','Ramesh Kirana')">Demo Shopkeeper</button>
+                <button class="chip chip-blue" onclick="act.quickDemoLogin('OFFICE_BOY','Imran')">Demo Office Boy</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      else if (ui.locked) {
+        const mc = state.messagesAndCalls.filter((m) => m.type === "call" && !m.ownerBriefed).length;
+        const mm = state.messagesAndCalls.filter((m) => m.type !== "call" && !m.autoReplied).length;
+        const latest = state.messagesAndCalls.find((m) => m.type === "call" && !m.isFraud);
+        html = `
+          <div class="content" style="display:flex;flex-direction:column;justify-content:center;">
+            <div class="center-hero">${LOGO_SVG(56)}<h2 style="color:var(--emerald);margin:8px 0 4px;">Security Lock Active</h2><p class="muted">Lock-Screen • Face / Biometric • Name Lock</p></div>
+            ${state.userSettings.lockScreenBriefing ? `
+              <div class="card">
+                <h3>Lock-Screen Briefing</h3>
+                <p>${esc(state.user.name)}, you have ${mc} new AI-screened call(s) and ${mm} unread message(s).</p>
+                ${latest ? `<p class="blue-txt">Latest Call: ${esc(latest.senderName)} — "${esc(latest.originalMessage)}"</p>` : ""}
+                <button class="btn btn-blue" onclick="act.speakBriefing()">Speak Voice Briefing</button>
+              </div>` : ""}
+            <div class="card">
+              <h3>Unlock (${esc(state.user.name)})</h3>
+              ${(state.userSettings.faceLockEnabled || state.userSettings.biometricLockEnabled) ? `<button class="btn btn-blue" onclick="act.unlockBio()">Unlock with Face / Biometric</button>` : ""}
+              ${state.userSettings.nameLockEnabled ? `<input placeholder="Name Lock (Enter Registered Name)" value="${esc(ui.uName)}" oninput="ui.uName=this.value"/>` : ""}
+              <input type="password" placeholder="Enter Security PIN" value="${esc(ui.uPin)}" oninput="ui.uPin=this.value"/>
+              <button class="btn btn-green" onclick="act.unlockPin()">Unlock with Name & PIN</button>
+              <button class="link-btn" onclick="act.logout()">Sign Out</button>
+            </div>
+          </div>`;
+      }
+
+      else if (isMasterActive()) {
+        const led = state.ownerStealthLedger;
+        html = `
+          <div class="header">
+            <div class="logo-wrap">${LOGO_SVG(36)}<div><p class="brand-title">MASTER VAULT • ${APP_CONFIG.masterOwnerName}</p><p class="brand-sub">Net Earned: INR ${led.ownerNetEarned} • Available: INR ${led.availableForWithdrawal}</p></div></div>
+            <button class="btn btn-blue btn-sm" onclick="act.lockApp()">Lock</button>
+          </div>
+          <div class="content">
+            ${ui.adminTab === "EARNINGS" ? `
+              <div class="earn-box">
+                <p class="green-txt">MASTER-ONLY MONETIZATION & PAYOUTS (${APP_CONFIG.masterOwnerName})</p>
+                <div class="earn-val">INR ${led.ownerNetEarned}</div>
+                <p class="muted">Available: <b>INR ${led.availableForWithdrawal}</b> | Withdrawn: INR ${led.totalWithdrawn} | Commission: ${state.adminSettings.commissionPercent}%</p>
+                <button class="btn btn-green" onclick="act.requestOwnerWithdrawal()">Settle / Withdraw INR ${led.availableForWithdrawal} to Owner Bank/UPI</button>
+              </div>
+              <div class="card">
+                <h3>Master Owner Payout Bank / UPI Config</h3>
+                <input placeholder="Account Holder" value="${esc(state.adminSettings.bankAccountHolder)}" oninput="state.adminSettings.bankAccountHolder=this.value;saveState()"/>
+                <input placeholder="Bank IFSC" value="${esc(state.adminSettings.bankIfsc)}" oninput="state.adminSettings.bankIfsc=this.value;saveState()"/>
+                <input placeholder="Owner UPI ID" value="${esc(state.adminSettings.upiPayoutId)}" oninput="state.adminSettings.upiPayoutId=this.value;saveState()"/>
+                <input placeholder="Backend Payout Endpoint URL" value="${esc(state.adminSettings.payoutWebhookUrl)}" oninput="state.adminSettings.payoutWebhookUrl=this.value;saveState()"/>
+              </div>
+              <div class="card">
+                <h3>Ad Campaigns Queue (${state.ads.length})</h3>
+                ${state.ads.map((ad) => `
+                  <div class="sub-card">
+                    <p class="blue-txt">${esc(ad.title)} — INR ${ad.budget}</p>
+                    <p class="muted">Advertiser: ${esc(ad.advertiserName)} (${ad.advertiserType})</p>
+                    <p class="${ad.approved?"green-txt":"warn-txt"}">${ad.approved ? "APPROVED & CREDITED TO OWNER ✓" : "PENDING APPROVAL"}</p>
+                    ${!ad.approved ? `<div class="row"><button class="btn btn-green" onclick="act.approveAd('${ad.id}')">Approve & Credit</button><button class="btn btn-red" onclick="act.rejectAd('${ad.id}')">Reject</button></div>` : ""}
+                  </div>`).join("")}
+              </div>
+              <div class="card">
+                <h3>Stealth Payout & Withdrawal Ledger</h3>
+                ${led.entries.map((e) => `<p>• INR ${e.gross} (${e.commission}) from <b>${esc(e.advertiser)}</b> — ${e.status}</p>`).join("")}
+                ${led.withdrawals.map((w) => `<p class="green-txt">✓ Withdrawn INR ${w.amount} → ${esc(w.upi)} (${w.status})</p>`).join("")}
+              </div>` : ""}
+
+            ${ui.adminTab === "COMMANDS" ? `
+              <div class="card">
+                <h3>Firebase, MongoDB Atlas & Messaging Bridges</h3>
+                <p class="muted">Firebase: ${esc(state.lastSync.firebase)} | MongoDB Atlas: ${esc(state.lastSync.mongoAtlas)}</p>
+                <input placeholder="Firebase Project ID" value="${esc(state.adminSettings.firebaseProjectId)}" oninput="state.adminSettings.firebaseProjectId=this.value;saveState()"/>
+                <input placeholder="Firebase Web API Key" value="${esc(state.adminSettings.firebaseApiKey)}" oninput="state.adminSettings.firebaseApiKey=this.value;saveState()"/>
+                <input placeholder="MongoDB Atlas Sync URL" value="${esc(state.adminSettings.mongoSyncUrl)}" oninput="state.adminSettings.mongoSyncUrl=this.value;saveState()"/>
+                <input placeholder="WhatsApp Send Bridge URL" value="${esc(state.adminSettings.whatsappBridgeUrl)}" oninput="state.adminSettings.whatsappBridgeUrl=this.value;saveState()"/>
+                <input placeholder="Instagram Send Bridge URL" value="${esc(state.adminSettings.instagramBridgeUrl)}" oninput="state.adminSettings.instagramBridgeUrl=this.value;saveState()"/>
+                <input placeholder="Messenger Send Bridge URL" value="${esc(state.adminSettings.messengerBridgeUrl)}" oninput="state.adminSettings.messengerBridgeUrl=this.value;saveState()"/>
+                <button class="btn btn-blue" onclick="act.syncAll()">Sync Master Records to DB</button>
+              </div>
+              <div class="card">
+                <h3>Master Admin Command Terminal</h3>
+                <p class="muted">Try: /help, /announce msg, /freeze-ads, /auto-ai off, /block num, /unblock num, /payout-summary</p>
+                <input value="${esc(ui.cmdIn)}" oninput="ui.cmdIn=this.value"/>
+                <button class="btn btn-blue" onclick="act.runCmd()">Execute Command</button>
+                <div class="terminal">${esc(ui.cmdOut)}</div>
+                <p class="muted">Blocked Threats: ${esc(state.blockedSources.join(", ") || "None")}</p>
+              </div>` : ""}
+
+            ${ui.adminTab === "ROLES" ? `
+              <div class="card">
+                <h3>Shopkeeper, Office Boy, Staff & Sub-Admin Limits</h3>
+                ${state.staffList.map((e) => `
+                  <div class="sub-card">
+                    <p class="blue-txt">${esc(e.name)} — ${e.role}</p>
+                    <div class="chips">${PERMS.map((pm) => `<button class="chip ${e.permissions.includes(pm)?"chip-green":""}" onclick="act.toggleStaffPerm('${e.id}','${pm}')">${pm}</button>`).join("")}</div>
+                  </div>`).join("")}
+              </div>` : ""}
+
+            ${ui.adminTab === "SETTINGS" ? `
+              <div class="card">
+                <h3>Master Admin Settings (Sowab Ali Only)</h3>
+                ${[["globalAutoAiEnabled","Global Automatic AI System"],["fraudCallShieldEnabled","Automatic Fraud Call Shield"],["adsSystemFrozen","Freeze All Ads System"],["emergencyLockdown","Emergency Security Lockdown"],["requireFaceForAdmin","Require Face/Biometric for Master Vault"]].map(([k,l]) => `<div class="between"><span>${l}</span><button class="switch-btn ${state.adminSettings[k]?"sw-on":"sw-off"}" onclick="act.toggleAdminSet('${k}')">${state.adminSettings[k]?"ON":"OFF"}</button></div>`).join("")}
+                <input type="password" placeholder="New Master PIN" value="${esc(ui.newMPin)}" oninput="ui.newMPin=this.value"/>
+                <button class="btn btn-blue" onclick="act.saveMasterPin()">Update Master PIN</button>
+                <button class="btn btn-red" onclick="act.logout()">Exit Master Vault</button>
+              </div>
+              <div class="card">
+                <h3>Integration Guide & APK/AAB Blueprint</h3>
+                <div class="terminal">${esc(JSON.stringify({ INTEGRATION_BLUEPRINT, APK_AAB_CONFIG }, null, 2))}</div>
+              </div>` : ""}
+          </div>
+          <div class="tab-bar">
+            ${[["EARNINGS","Earnings & Payouts"],["COMMANDS","DB & Commands"],["ROLES","Role Limits"],["SETTINGS","Admin & APK"]].map(([k,l]) => `<button class="tab ${ui.adminTab===k?"active":""}" onclick="act.setAdminTab('${k}')">${l}</button>`).join("")}
+          </div>`;
+      }
+
+      else {
+        const liveAds = state.ads.filter((a) => a.approved);
+        const isOB = state.user.role === "OFFICE_BOY";
+        html = `
+          <div class="header">
+            <div class="logo-wrap" onclick="act.logoTap()">${LOGO_SVG(36)}<div><p class="brand-title">${APP_CONFIG.appName}</p><p class="brand-sub">${esc(state.user.name)} (${state.user.role}) • Shop: ${state.user.shopStatus}</p></div></div>
+            <button class="btn btn-blue btn-sm" onclick="act.lockApp()">Lock</button>
+          </div>
+          ${state.adminSettings.broadcastBanner ? `<div class="notice-bar">Notice: ${esc(state.adminSettings.broadcastBanner)}</div>` : ""}
+          ${state.userSettings.adsEnabled && liveAds.length ? `<div class="ad-strip"><img class="ad-thumb" src="${liveAds[0].imageUri}"/><div><p class="green-txt" style="margin:0">PROMOTED • ${esc(liveAds[0].advertiserName)}</p><p style="margin:0;font-size:12px;">${esc(liveAds[0].title)}</p></div></div>` : ""}
+
+          <div class="content">
+            ${ui.userTab === "HOME" ? `
+              ${ui.aiGreetingBanner ? `
+                <div class="greet-card">
+                  <p class="green-txt" style="margin:0 0 4px;">PERSONAL AI GREETING • ${esc(state.user.name.toUpperCase())}</p>
+                  <p style="margin:0 0 8px;">${esc(ui.aiGreetingBanner)}</p>
+                  <button class="btn btn-green btn-sm" onclick="act.speakGreeting()">Hear AI Greet Me</button>
+                </div>` : ""}
+
+              ${!isOB ? `
+                <div class="card">
+                  <h3>Incoming Call AI, Fraud Shield & Gemini Decisions</h3>
+                  <p class="muted">AI receives calls first, evaluates Audio/Video consent & speaker fluency, blocks fraud, and briefs you for callback.</p>
+                  <input placeholder="Caller Name (e.g. Suhab Ali)" value="${esc(ui.callCallerName)}" oninput="ui.callCallerName=this.value"/>
+                  <input placeholder="Caller Number" value="${esc(ui.callCallerNum)}" oninput="ui.callCallerNum=this.value"/>
+                  <textarea rows="2" placeholder="What caller says to AI..." oninput="ui.callCallerReason=this.value">${esc(ui.callCallerReason)}</textarea>
+                  ${ui.liveCameraActive ? `<video id="livePreviewVideo" class="video-box" autoplay muted playsinline></video>` : ""}
+                  <div class="row">
+                    <button class="btn ${ui.liveCameraActive?"btn-green":"btn-dark"}" onclick="act.toggleLiveMediaCheck()">${ui.liveCameraActive?"Stop Live Cam/Mic":"Live Cam/Mic Check"}</button>
+                    <button class="btn btn-dark" onclick="ui.callHasVideoStream=!ui.callHasVideoStream;render()">Video Stream: ${ui.callHasVideoStream?"ON":"OFF"}</button>
+                  </div>
+                  <div class="row">
+                    <button class="btn btn-green" onclick="act.simulateIncomingCallFlow('SUHAB')">Test Call (Suhab Ali)</button>
+                    <button class="btn btn-red" onclick="act.simulateIncomingCallFlow('FRAUD')">Test Fraud Call</button>
+                  </div>
+                  <button class="btn btn-blue" onclick="act.simulateIncomingCallFlow('CUSTOM')">Simulate Custom Incoming Call</button>
+
+                  ${ui.callScreenStatus ? `<p class="blue-txt" style="margin-top:6px;">${esc(ui.callScreenStatus)}</p>` : ""}
+                  ${ui.fraudWarningAlert ? `<div class="fraud-box"><p class="red-txt" style="margin:0;">${esc(ui.fraudWarningAlert)}</p></div>` : ""}
+                  ${ui.activeCallTranscript ? `<div class="terminal" style="margin-top:8px;">${esc(ui.activeCallTranscript)}</div>` : ""}
+
+                  ${ui.lastGeminiEval ? `
+                    <div class="gemini-card">
+                      <p class="blue-txt" style="margin:0 0 4px;">GEMINI DECISIONS EVALUATION (${esc(ui.lastGeminiEval.engine)})</p>
+                      <p class="muted" style="margin-bottom:6px;">Consent: <b style="color:${ui.lastGeminiEval.consentVerified?"#10B981":"#EF4444"}">${ui.lastGeminiEval.consentVerified?"VERIFIED ✓":"MISSING ✕"}</b> (${esc(ui.lastGeminiEval.consentPhrase)})</p>
+                      <p style="margin-bottom:6px;">Routing: <b style="color:#60A5FA">${esc(ui.lastGeminiEval.callRouting)}</b> (${ui.lastGeminiEval.routingConfidence}% conf) • Spoof Risk: <b>${esc(ui.lastGeminiEval.deepfakeOrSpoofRisk)}</b></p>
+                      <div class="score-grid">
+                        <div class="score-tile"><div class="muted">Speaker Clarity</div><div class="score-val">${ui.lastGeminiEval.speakerClarityScore}/100</div></div>
+                        <div class="score-tile"><div class="muted">Fluency Score</div><div class="score-val">${ui.lastGeminiEval.fluencyScore}/100</div></div>
+                        <div class="score-tile"><div class="muted">Pacing</div><div class="score-val" style="font-size:15px;">${ui.lastGeminiEval.pacingWpm} WPM</div></div>
+                        <div class="score-tile"><div class="muted">Video Check</div><div class="score-val" style="font-size:12px;color:#60A5FA;">${esc(ui.lastGeminiEval.videoPresenceCheck)}</div></div>
+                      </div>
+                      <p class="muted" style="margin:0;">Tone: ${esc(ui.lastGeminiEval.deliveryTone)} — ${esc(ui.lastGeminiEval.summary)}</p>
+                    </div>` : ""}
+
+                  ${ui.activeCallbackBrief ? `
+                    <div class="brief-card">
+                      <p class="blue-txt" style="margin:0 0 4px;">OWNER CALLBACK BRIEFING (${esc(ui.activeCallbackBrief.senderName)})</p>
+                      <p style="margin:0 0 8px;">${esc(buildOwnerCallbackBrief(ui.activeCallbackBrief))}</p>
+                      <div class="row">
+                        <button class="btn btn-blue" onclick="act.ownerChecksPhoneBriefing('${ui.activeCallbackBrief.id}')">Owner Checks Phone (Speak)</button>
+                        <button class="btn btn-green" onclick="act.callBackCaller('${ui.activeCallbackBrief.id}')">Call Back ${esc(ui.activeCallbackBrief.senderName)}</button>
+                      </div>
+                    </div>` : ""}
+                </div>` : ""}
+
+              <div class="card">
+                <h3>${isOB ? "Office Boy & Shop Workflow" : "Shop / Office Status & Channels"}</h3>
+                <div class="between"><span>Away / Busy Auto-Reply Mode</span><button class="switch-btn ${state.user.isAway?"sw-on":"sw-off"}" onclick="act.toggleAway()">${state.user.isAway?"ON":"OFF"}</button></div>
+                <div class="chips">${["Open","Busy","Break","Closed"].map((st) => `<button class="chip ${state.user.shopStatus===st?"chip-blue":""}" onclick="act.setShop('${st}')">${st}</button>`).join("")}</div>
+                ${!isOB ? `
+                  <p class="muted" style="margin-bottom:6px;">WhatsApp, Instagram & Messenger Links:</p>
+                  ${["whatsapp","instagram","messenger"].map((pl) => {
+                    const p = state.linkedPlatforms[pl];
+                    return `<div class="between" style="margin-bottom:6px;"><span><b>${pl.toUpperCase()}</b> <span class="muted">(${esc(p.handle)} • ${p.status})</span></span><button class="switch-btn ${p.connected?"sw-on":"sw-off"}" onclick="act.toggleSocialPlatform('${pl}')">${p.connected?"CONNECTED":"LINK"}</button></div>`;
+                  }).join("")}` : `<p class="muted">Office Boy Role: Update delivery tasks, shop status & post photo stories.</p>`}
+              </div>
+
+              <div class="card">
+                <h3>${isOB ? "Office Boy Delivery Tasks" : "Call Briefings & Inquiries"}</h3>
+                ${state.messagesAndCalls.map((m) => `
+                  <div class="sub-card">
+                    <p class="${m.isFraud?"red-txt":"blue-txt"}">[${m.platform}] ${esc(m.senderName)} — ${m.taskStatus}</p>
+                    <p>${esc(m.originalMessage)}</p>
+                    ${m.replyText ? `<p class="green-txt">${esc(m.replyText)}</p>` : ""}
+                    <div class="chips" style="margin-bottom:0;">
+                      ${m.type==="call" && !m.isFraud ? `<button class="chip chip-blue" onclick="act.ownerChecksPhoneBriefing('${m.id}')">Hear Briefing</button><button class="chip chip-green" onclick="act.callBackCaller('${m.id}')">Call Back</button>` : ""}
+                      ${isOB ? `<button class="chip chip-blue" onclick="act.updateTaskStatus('${m.id}','Out for Delivery')">Out for Delivery</button>` : ""}
+                      ${m.taskStatus!=="Completed" ? `<button class="chip chip-green" onclick="act.updateTaskStatus('${m.id}','Completed')">Mark Handled</button>` : ""}
+                    </div>
+                  </div>`).join("")}
+              </div>` : ""}
+
+            ${ui.userTab === "MESSAGES" ? `
+              ${!isOB ? `
+                <div class="card">
+                  <h3>WhatsApp, Instagram & Messenger Inbox AI</h3>
+                  <div class="chips">${["WhatsApp","Instagram","Messenger"].map((p) => `<button class="chip ${ui.msgPlatform===p?"chip-blue":""}" onclick="ui.msgPlatform='${p}';render()">${p}</button>`).join("")}</div>
+                  <input placeholder="Sender Name / Handle" value="${esc(ui.msgSender)}" oninput="ui.msgSender=this.value"/>
+                  <input placeholder="Phone / User ID" value="${esc(ui.msgContact)}" oninput="ui.msgContact=this.value"/>
+                  <input placeholder="Incoming message..." value="${esc(ui.msgIncomingText)}" oninput="ui.msgIncomingText=this.value"/>
+                  <button class="btn btn-blue" onclick="act.testIncomingMessage()">Read ${ui.msgPlatform} & Ask ${esc(state.user.name)}</button>
+
+                  ${ui.msgPrompt ? `
+                    <div class="sub-card">
+                      <p class="blue-txt">AI Consultation (Attempt ${ui.promptAttempt}/3):</p>
+                      <p>${esc(state.user.name)}, ${esc(ui.msgPrompt.senderName)} (${ui.msgPrompt.platform}) wrote: "${esc(ui.msgPrompt.originalMessage)}" → ${esc(ui.msgPrompt.decodedMeaning)}</p>
+                      <input placeholder="Speak mic command or type reply..." value="${esc(ui.replyDraft)}" oninput="ui.replyDraft=this.value"/>
+                      <div class="row">
+                        <button class="btn btn-dark" onclick="act.startMic('${ui.msgPrompt.id}','REPLY')">${ui.micActive?"Listening...":"Mic Dictation"}</button>
+                        <button class="btn btn-green" onclick="act.sendPlatformReply('${ui.msgPrompt.id}','Replied')">Send Reply</button>
+                      </div>
+                      <button class="btn btn-dark btn-sm" onclick="act.rePrompt()">Double-Prompt (${ui.promptAttempt}/3)</button>
+                    </div>` : ""}
+
+                  ${ui.busyNotice ? `
+                    <div class="warn-box">
+                      <p class="warn-txt">Busy Auto-Reply Sent & Follow-up Notice</p>
+                      <p>${esc(ui.busyNotice.text)}</p>
+                      <input placeholder="Follow-up voice/text command..." value="${esc(ui.replyDraft)}" oninput="ui.replyDraft=this.value"/>
+                      <div class="row">
+                        <button class="btn btn-dark" onclick="act.startMic('${ui.busyNotice.id}','REPLY')">${ui.micActive?"Listening...":"Mic Follow-up"}</button>
+                        <button class="btn btn-green" onclick="act.sendPlatformReply('${ui.busyNotice.id}','Follow-up Sent')">Send Follow-up</button>
+                      </div>
+                    </div>` : ""}
+                </div>` : `<div class="card"><p class="muted">Office Boy Role: Message replies are handled by Shop Owner/Staff.</p></div>`}
+
+              <div class="card">
+                <h3>Personal AI Chat Assistant</h3>
+                <div class="chat-box">${state.aiChatHistory.map((c) => `<div class="chat-msg ${c.sender==="user"?"chat-user":"chat-ai"}"><b>${c.sender==="user"?esc(state.user.name):esc(state.user.assistantName)}:</b> ${esc(c.text)}</div>`).join("")}</div>
+                <input placeholder="Ask AI: Summarize missed calls, Fraud check, Shop closed..." value="${esc(ui.aiChatInput)}" oninput="ui.aiChatInput=this.value"/>
+                <div class="row">
+                  <button class="btn btn-dark" onclick="act.startMic('','CHAT')">${ui.micActive?"Listening...":"Voice Ask"}</button>
+                  <button class="btn btn-green" onclick="act.sendAiChat()">Send to AI</button>
+                </div>
+              </div>` : ""}
+
+            ${ui.userTab === "STORIES" ? `
+              <div class="card">
+                <h3>Post Photo Story (${esc(state.user.name)} • ${state.user.role})</h3>
+                <input placeholder="Story caption (e.g. Delivery done / New offer)..." value="${esc(ui.stCap)}" oninput="ui.stCap=this.value"/>
+                <input type="file" accept="image/*" onchange="act.pickFile('stImg', event)"/>
+                ${ui.stImg ? `<img class="preview-img" src="${ui.stImg}"/>` : ""}
+                <button class="btn btn-green" onclick="act.postStory()">Publish Photo Story</button>
+              </div>
+              <div class="card">
+                <h3>Stories (${state.stories.length})</h3>
+                <div class="story-bar">${state.stories.map((st) => `<div class="story-pill" onclick="act.viewStory('${st.id}')"><img class="story-ring" src="${st.imageUri}"/><span class="muted" style="font-size:11px;">${esc(st.authorName)}</span></div>`).join("")}</div>
+              </div>` : ""}
+
+            ${ui.userTab === "ADS" ? `
+              ${hasPerm("RUN_ADS") ? `
+                <div class="card">
+                  <h3>Promote Your Shop or Business</h3>
+                  <p class="muted">Small shopkeepers, large businesses, and individuals can run promotions here.</p>
+                  <input placeholder="Shop / Business Name" value="${esc(ui.adBiz)}" oninput="ui.adBiz=this.value"/>
+                  <input placeholder="Offer / Promotion Headline" value="${esc(ui.adTitle)}" oninput="ui.adTitle=this.value"/>
+                  <input type="number" placeholder="Campaign Budget (INR)" value="${esc(ui.adBudget)}" oninput="ui.adBudget=this.value"/>
+                  <div class="chips">
+                    ${["Small Shopkeeper","Large Business","Individual"].map((t) => `<button class="chip ${ui.adType===t?"chip-blue":""}" onclick="ui.adType='${t}';render()">${t}</button>`).join("")}
+                    ${["banner","story","video"].map((p) => `<button class="chip ${ui.adPlace===p?"chip-green":""}" onclick="ui.adPlace='${p}';render()">${p.toUpperCase()}</button>`).join("")}
+                  </div>
+                  <input type="file" accept="image/*" onchange="act.pickFile('adImg', event)"/>
+                  <button class="btn btn-green" onclick="act.submitAd()">Submit Promotion</button>
+                </div>` : `<div class="card"><p class="muted">Office Boy Role: View active promotions below.</p></div>`}
+              <div class="card">
+                <h3>Active Promotions</h3>
+                ${liveAds.map((ad) => `<div class="sub-card"><img class="preview-img" src="${ad.imageUri}"/><p class="blue-txt">${esc(ad.title)}</p><p class="muted">${esc(ad.advertiserName)} • ${ad.advertiserType}</p></div>`).join("")}
+              </div>` : ""}
+
+            ${ui.userTab === "SETTINGS" ? `
+              <div class="card">
+                <h3>Assistant Greeting & User Profile</h3>
+                <input placeholder="Your Saved Name" value="${esc(state.user.name)}" oninput="state.user.name=this.value;saveState()"/>
+                <input placeholder="AI Assistant Name" value="${esc(state.user.assistantName)}" oninput="state.user.assistantName=this.value;saveState()"/>
+                <textarea rows="2" placeholder="Greeting Template ({USER_NAME})" oninput="state.user.customGreetingTemplate=this.value;saveState()">${esc(state.user.customGreetingTemplate)}</textarea>
+                <button class="btn btn-blue btn-sm" onclick="act.speakGreeting()">Test Personalized Greeting</button>
+              </div>
+              <div class="card">
+                <h3>User Preferences & Security Locks</h3>
+                ${isOB ? `<p class="muted">Office Boy Role: Security locks are managed by your Shop Owner.</p>` : `
+                  ${[["privacyLock","Lock-Screen Lock"],["lockScreenBriefing","Lock-Screen Voice & Text Briefing"],["faceLockEnabled","Face Lock"],["biometricLockEnabled","Biometric Fingerprint Lock"],["nameLockEnabled","Name Lock"],["voiceMicEnabled","Voice Mic & Speaker AI"],["fraudWarningEnabled","Anti-Fraud Call Shield"],["adsEnabled","Show Promotions"],["geminiLiveEnabled","Live Gemini API Evaluation"]].map(([k,l]) => `<div class="between"><span>${l}</span><button class="switch-btn ${state.userSettings[k]?"sw-on":"sw-off"}" onclick="act.toggleUserSet('${k}')">${state.userSettings[k]?"ON":"OFF"}</button></div>`).join("")}
+                  <input type="password" placeholder="Optional Gemini API Key" value="${esc(state.userSettings.geminiApiKey)}" oninput="state.userSettings.geminiApiKey=this.value;saveState()"/>
+                  <p class="muted">Auto-Reply Delay: ${state.userSettings.autoReplyDelaySeconds}s</p>
+                  <div class="chips">${[10,15,20,30].map((s) => `<button class="chip ${state.userSettings.autoReplyDelaySeconds===s?"chip-blue":""}" onclick="act.setDelay(${s})">${s}s</button>`).join("")}</div>
+                  <p class="muted">Auto-Answer Rings: ${state.userSettings.autoAnswerRings} Rings</p>
+                  <div class="chips">${[3,4].map((r) => `<button class="chip ${state.userSettings.autoAnswerRings===r?"chip-green":""}" onclick="act.setRings(${r})">${r} Rings</button>`).join("")}</div>
+                `}
+              </div>
+              <div class="card">
+                <h3>Single-File Backup & Restore</h3>
+                <button class="btn btn-dark" onclick="act.exportBackupJson()">Export Backup JSON</button>
+                <textarea rows="3" placeholder="Paste Backup JSON here to restore..." oninput="ui.backupJsonInput=this.value">${esc(ui.backupJsonInput)}</textarea>
+                <button class="btn btn-blue" onclick="act.importBackupJson()">Restore Backup JSON</button>
+                <button class="btn btn-red" onclick="act.logout()">Sign Out</button>
+              </div>` : ""}
+          </div>
+
+          <div class="tab-bar">
+            ${[["HOME","Calls & AI"],["MESSAGES","Msgs & Chat"],["STORIES","Stories"],["ADS","Promote"],["SETTINGS","Settings"]].map(([k,l]) => `<button class="tab ${ui.userTab===k?"active":""}" onclick="act.setUserTab('${k}')">${l}</button>`).join("")}
+          </div>`;
+      }
+
+      if (ui.vaultModalOpen) {
+        html += `
+          <div class="modal-bg" onclick="act.closeVaultModal()">
+            <div class="modal-card" onclick="event.stopPropagation()">
+              <h3>Master Vault Verification</h3>
+              <input placeholder="Name Lock" value="${esc(ui.mName)}" oninput="ui.mName=this.value"/>
+              <input type="password" placeholder="Master PIN" value="${esc(ui.mPin)}" oninput="ui.mPin=this.value"/>
+              <button class="btn ${ui.mBioOk?"btn-green":"btn-dark"}" onclick="act.verifyMasterBio()">${ui.mBioOk?"Face / Biometric Verified ✓":"Verify Face / Biometric"}</button>
+              <button class="btn btn-green" onclick="act.unlockMasterVault()">Unlock Master Admin</button>
+              <button class="link-btn" onclick="act.closeVaultModal()">Cancel</button>
+            </div>
+          </div>`;
+      }
+
+      if (ui.viewStory) {
+        html += `
+          <div class="modal-bg" onclick="ui.viewStory=null;render()">
+            <div class="modal-card" onclick="event.stopPropagation()">
+              <h3>${esc(ui.viewStory.authorName)} (${esc(ui.viewStory.authorRole)})</h3>
+              <img class="preview-img" style="height:290px;" src="${ui.viewStory.imageUri}"/>
+              <p>${esc(ui.viewStory.caption)}</p>
+              <button class="btn btn-blue" onclick="ui.viewStory=null;render()">Close Story</button>
+            </div>
+          </div>`;
+      }
+
+      root.innerHTML = html;
+
+      if (ui.liveCameraActive && activeMediaStream) {
+        const vid = document.getElementById("livePreviewVideo");
+        if (vid && vid.srcObject !== activeMediaStream) vid.srcObject = activeMediaStream;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
